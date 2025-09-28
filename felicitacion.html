@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🎉 ¡Feliz Cumpleaños! 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffdf6c, #ff7eb3, #70d6ff);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: 2em;
+      padding: 0 10px;
+    }
+    .juego, .carta {
+      display: none;
+    }
+    .juego.active, .carta.active {
+      display: block;
+    }
+
+    /* Globos */
+    .globo {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      background: red;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      animation: flotar 6s linear infinite;
+      transition: transform 0.2s ease-out, opacity 0.3s ease;
+    }
+    .globo.pop {
+      transform: scale(1.2);
+      opacity: 0;
+    }
+    @keyframes flotar {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-120px); }
+    }
+
+    /* Botón */
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: #fff;
+      color: #ff4081;
+      font-size: 1.2em;
+      cursor: pointer;
+      font-weight: bold;
+      border: none;
+    }
+
+    /* Carta */
+    .mensaje {
+      margin: 20px auto;
+      max-width: 90%;
+      padding: 15px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      font-size: 1.1em;
+      line-height: 1.5em;
+    }
+    .fotos {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .fotos img {
+      width: 90%;
+      max-width: 200px;
+      border-radius: 12px;
+      border: 3px solid #fff;
+    }
+
+    /* Confeti */
+    .confeti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      opacity: 0.8;
+      animation: caer 5s linear infinite;
+      z-index: 999;
+    }
+    @keyframes caer {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5em; }
+      .mensaje { font-size: 1em; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Juego -->
+  <div class="juego active" id="juego">
+    <h1>🎈 Explota todos los globos 🎈</h1>
+    <p>Haz clic o toca en ellos hasta que no quede ninguno 😄</p>
+  </div>
+
+  <!-- Carta -->
+  <div class="carta" id="carta">
+    <h1>🎉 ¡Feliz Cumpleaños, Anthony! 🎉</h1>
+    <div class="mensaje">
+      Eres mi jugador estrella dentro y fuera de la cancha 🏀💖  
+      Hoy celebro tu vida, tu alegría y todo lo que eres para mí.  
+      ¡Que este año te regale muchas victorias y sonrisas! 😘
+    </div>
+    <div class="fotos">
+      <img src="c:\Users\User Name\Downloads\Imagen de WhatsApp 2025-09-28 a las 00.57.11_50f8cc09.jpg" alt="Jugando básquet">
+      <img src="c:\Users\User Name\Downloads\Imagen de WhatsApp 2025-09-28 a las 01.03.08_db58f91a.jpg" alt="Foto romántica">
+      <img src="c:\Users\User Name\Downloads\Imagen de WhatsApp 2025-09-28 a las 00.55.56_5c1d602e.jpg" alt="Sonrisa especial">
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="musicaJuego" loop>
+    <source src="https://youtu.be/OOFOyjNo_0c?si=nd3B9KJCUEF-2xdD" type="audio/mpeg">
+  </audio>
+  <audio id="musicaCarta" loop>
+    <source src="https://youtu.be/D5-auH9Icog?si=Smp0jD0a17Lxd0yQ" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const juego = document.getElementById("juego");
+    const carta = document.getElementById("carta");
+    const musicaJuego = document.getElementById("musicaJuego");
+    const musicaCarta = document.getElementById("musicaCarta");
+
+    let totalGlobos = 10;
+
+    // Crear globos
+    for (let i = 0; i < totalGlobos; i++) {
+      let globo = document.createElement("div");
+      globo.classList.add("globo");
+      globo.style.left = Math.random() * 90 + "vw";
+      globo.style.backgroundColor = ["#ff4081","#ffd166","#06d6a0","#118ab2","#ef476f"][Math.floor(Math.random()*5)];
+      globo.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      juego.appendChild(globo);
+
+      globo.addEventListener("click", () => {
+        globo.classList.add("pop");
+        setTimeout(() => globo.remove(), 300);
+        totalGlobos--;
+        if (totalGlobos === 0) {
+          mostrarBoton();
+        }
+      });
+    }
+
+    function mostrarBoton() {
+      const boton = document.createElement("button");
+      boton.innerText = "🎁 Presiona aquí 🎁";
+      boton.className = "btn";
+      boton.onclick = mostrarCarta;
+      juego.appendChild(boton);
+    }
+
+    function mostrarCarta() {
+      juego.classList.remove("active");
+      carta.classList.add("active");
+      musicaJuego.pause();
+      musicaCarta.play();
+      lanzarConfeti();
+    }
+
+    // Inicia música al primer toque/clic
+    document.body.addEventListener("click", () => {
+      if (musicaJuego.paused && carta.classList.contains("active") === false) {
+        musicaJuego.play();
+      }
+    }, { once: true });
+
+    // Confeti
+    function lanzarConfeti() {
+      setInterval(() => {
+        const confeti = document.createElement("div");
+        confeti.classList.add("confeti");
+        document.body.appendChild(confeti);
+        confeti.style.left = Math.random() * 100 + "vw";
+        confeti.style.backgroundColor = ["#ffdf6c","#ffffff","#ff7eb3","#70d6ff","#ff9770"][Math.floor(Math.random()*5)];
+        confeti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        setTimeout(() => confeti.remove(), 5000);
+      }, 200);
+    }
+  </script>
+</body>
+</html>
+
+
